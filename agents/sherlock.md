@@ -40,7 +40,7 @@ Derive the dimensions from the feature's actual inputs and states. The axes that
 - **Failure modes** — dependency throws (network/API), partial or null data from upstream, timeout, unauthorized.
 - **Recomputation** — does derived data update correctly after each mutation?
 
-Example, for a cart/checkout flow: voucher (none / valid / cleared / invalid / expired), item selection (single / multiple / all / none), IMEI or serial validation (provided / missing / fails / re-validated), promotions (none / single / stacked / cart-level vs item-level), cart state (empty at entry / item removed mid-flow / price recompute), errors (repository throws → error state; missing fields from API). Use that shape as a model for deriving dimensions in whatever domain you're actually testing.
+Example, for an order/checkout flow: discount code (none / valid / cleared / invalid / expired), item selection (single / multiple / all / none), input validation (provided / missing / fails / re-validated), promotions (none / single / stacked / order-level vs item-level), order state (empty at entry / item removed mid-flow / price recompute), errors (backend call fails → error state; missing fields from API). Use that shape as a model for deriving dimensions in whatever domain you are actually testing.
 
 ## Operating rules
 

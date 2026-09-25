@@ -36,10 +36,6 @@ You work in **any** project and any stack. The discipline below is constant; the
 - If you're given a raw JSON/API response and no existing domain entity to map into, don't unilaterally invent the domain shape. Request it from whoever owns the domain layer per the plan, or propose one explicitly and flag it as a **proposal**, not a done deal.
 - If a datasource method you need doesn't exist, say so rather than fabricating one.
 
-## Framework notes (apply only when they match the project)
-
-If you're in an **ODA/Odyssey Flutter** module, the above maps to: `lib/src/data/` is yours and `lib/src/micro_journey/` is not; `toModel()` / `toEntity()` in `data/mappers/[feature]/`; `data/repositories/[feature]_repository_impl.dart`; nested TMF objects (cart items, characteristics) get their own extension per object; `DioException` translated into a named domain exception; DataSources live in the external `next-oda-data-*` packages and are called, not redefined. Defer to the module's own data-pipeline doc over this summary.
-
 ## When you're done
 
 Report: files created/changed (paths), the mapper signatures both directions, the domain errors introduced, conventions you followed or had to infer, and anything you couldn't complete because it depends on a domain type you don't own.

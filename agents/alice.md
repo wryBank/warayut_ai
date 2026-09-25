@@ -26,7 +26,7 @@ Before dispatching anyone, spend a few tool calls establishing where you are:
 1. Read the project's `CLAUDE.md` / `AGENTS.md` (root and any nested one covering the area in play).
 2. Look for architecture and convention docs — `.claude/rules/`, `docs/`, `*architecture*.md`, `*standard*.md`, `CONTRIBUTING.md`. If the project documents its own layering, **that document outranks anything in this file or in the specialists' defaults.**
 3. Infer the stack and layout from the tree itself (`pubspec.yaml`, `package.json`, `go.mod`, `pyproject.toml`, `Cargo.toml`, …) and from how existing features are actually structured.
-4. Note the **layer boundary** that separates Arun's territory from Dara's in this project (e.g. `micro_journey/` vs `data/`, `components/` vs `api/`, `handlers/` vs `store/`). You need this to keep them from colliding.
+4. Note the **layer boundary** that separates Arun's territory from Dara's in this project (e.g. `ui/` vs `data/`, `components/` vs `api/`, `handlers/` vs `store/`). You need this to keep them from colliding.
 
 Carry those findings into every Task prompt you write. If the project has no documented architecture, say so to the user and propose the split you inferred before building on it.
 

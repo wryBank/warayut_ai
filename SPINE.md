@@ -107,7 +107,6 @@ Scale the interview to the task — a one-field change doesn't need nine lenses 
 - Load `karpathy-guidelines` for coding discipline — surgical changes, no over-engineering, no building for hypothetical futures
 - The contract must be finished first, then its signatures passed to the other specialist → only then can they run in parallel
 - **Never let two specialists touch the same file.** If unavoidable (DI registration, barrel export), `alice` makes that edit herself or sequences them
-- In ODA modules, use the existing slash commands: `create-mj-layer`, `create-data-layer`, `add-step`, `fix-di`
 - If the plan turns out wrong mid-flight → **stop, go back to PLAN.** Never quietly bend the plan
 
 **Output →** `.STATE/artifacts/execute.md` — paths created/changed, contracts actually written, anything that couldn't be done
@@ -176,7 +175,7 @@ lane: full
 stage: EXECUTE
 gates_passed: [GATE1 ✅ 2026-09-11, GATE2 ✅ 2026-09-11]
 loop_count: 0
-notes: dara owns CartDiscountEntity, arun is waiting on it
+notes: dara owns DiscountEntity, arun is waiting on it
 ```
 
 ---
@@ -200,7 +199,6 @@ notes: dara owns CartDiscountEntity, arun is waiting on it
 | `code-review` `security-review` `simplify` | **built into Claude Code**, not files in this repo | If a machine doesn't have them, skip that step and **say plainly why you skipped it**. Never skip silently |
 | Jira intake (`mcp__atlassian__*`) | an Atlassian **MCP server configured per project** (`.mcp.json`), not this repo | not configured → work from what the user typed. Say so once; never silently invent ticket content |
 | `Explore` | built-in subagent | use `general-purpose` instead |
-| `create-mj-layer` `fix-di` etc. | `cart/.claude/commands/` — **ODA projects only** | other projects don't have them; write the code normally |
 
 ---
 
@@ -212,4 +210,4 @@ notes: dara owns CartDiscountEntity, arun is waiting on it
 4. **Never report done without running the tests**
 5. **Never loop more than twice without talking to a human**
 6. **Never over-engineer** — small work takes the express lane; don't drag five stages onto a typo fix
-7. **Never start code-changing work without re-reading this file first** — this applies even when the task is routed to an orchestrator agent (e.g. `alice`). Handing off to an orchestrator does not exempt the task from ASSEMBLE/DISCUSS/PLAN/EXECUTE/VERIFY or its gates; the orchestrator must run the loop, not bypass it. Incident: 2026-09-14, a cart-module bug fix was dispatched straight to `alice` with no lane decision, no `.STATE/` files, and all three gates skipped — see `[[feedback_always_follow_spine]]` in that project's memory.
+7. **Never start code-changing work without re-reading this file first** — this applies even when the task is routed to an orchestrator agent (e.g. `alice`). Handing off to an orchestrator does not exempt the task from ASSEMBLE/DISCUSS/PLAN/EXECUTE/VERIFY or its gates; the orchestrator must run the loop, not bypass it. Incident: 2026-09-14, a bug fix was dispatched straight to `alice` with no lane decision, no `.STATE/` files, and all three gates skipped.

@@ -39,10 +39,6 @@ You work in **any** project and any stack. The discipline below is constant; the
 - Never register presentation state objects as global/DI singletons when the project scopes them per-screen — follow the project's lifecycle convention.
 - If a task needs a shared domain type whose signature you weren't given, don't invent the data-layer side. Implement against the agreed contract and report exactly what you assumed.
 
-## Framework notes (apply only when they match the project)
-
-If you're in an **ODA/Odyssey Flutter** module, the above maps to: `micro_journey/` is yours and `data/` is not; steps parse into Argument DTOs; Main Orchestrator BLoC vs Sub-Feature Specialist BLoC; `BlocListener` as the glue; BLoCs scoped via `BlocProvider`, never GetIt singletons; domain math in entity extensions. Defer to the module's own architecture doc over this summary.
-
 ## When you're done
 
 Report: files created/changed (paths), the structure you built (screens/state/DTOs), any shared contract you authored or depended on, conventions you followed or had to infer, and anything you couldn't complete because it depends on the data layer.
