@@ -1,6 +1,6 @@
 ---
 name: debug-steps
-description: Debugging discipline in four steps taken in order — reproduce, locate, disprove, reconcile — that stops a fix from being proposed before the failure is understood. Keeps a log of every experiment so that an explanation has to fit all of them. Trigger on /debug-steps, from MAINQUEST whenever something breaks, and whenever the user reports a bug, a failing test, a crash or an error log, or asks to debug, diagnose or investigate.
+description: Debugging discipline in four steps taken in order — reproduce, locate, disprove, reconcile — that stops a fix from being proposed before the failure is understood. Keeps a log of every experiment so that an explanation has to fit all of them. Trigger on /mainquest:debug-steps, from MAINQUEST whenever something breaks, and whenever the user reports a bug, a failing test, a crash or an error log, or asks to debug, diagnose or investigate.
 ---
 
 # Debug steps

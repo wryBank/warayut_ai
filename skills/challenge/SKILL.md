@@ -1,6 +1,6 @@
 ---
 name: challenge
-description: Independent challenge of a plan, a draft approach, a diff or a finished change. Answers three questions in order — should this exist in this form, does it do what it says, and what did it change that nobody mentioned — by reading the real code paths, not only the proposal or the diff. Every finding names its evidence and a concrete change. Trigger on /challenge, from MAINQUEST's BRIEF, STRAT and INSPECT stages, and whenever the user asks for a second opinion, a sanity check or a critical read of a plan, design or change.
+description: Independent challenge of a plan, a draft approach, a diff or a finished change. Answers three questions in order — should this exist in this form, does it do what it says, and what did it change that nobody mentioned — by reading the real code paths, not only the proposal or the diff. Every finding names its evidence and a concrete change. Trigger on /mainquest:challenge, from MAINQUEST's BRIEF, STRAT and INSPECT stages, and whenever the user asks for a second opinion, a sanity check or a critical read of a plan, design or change.
 ---
 
 # Challenge

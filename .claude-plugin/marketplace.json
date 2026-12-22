@@ -1,0 +1,13 @@
+{
+  "name": "wrybank",
+  "owner": { "name": "wryBank" },
+  "metadata": { "description": "The mainquest workflow for coding agents" },
+  "plugins": [
+    {
+      "name": "mainquest",
+      "source": "./",
+      "description": "An operating loop for coding agents with one human ready check: SCOUT, BRIEF, STRAT, RAID, INSPECT.",
+      "category": "workflow"
+    }
+  ]
+}

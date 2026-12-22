@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"mainquest is on. Before starting any quest that changes code, load the mainquest:core skill with the Skill tool and follow its loop: SCOUT -> BRIEF -> STRAT -> RAID -> INSPECT, with one ready check at BRIEF. Its section 1 says when to skip it (a question, an explanation, finding a file). The project charter, when there is one, is .claude/MAINQUEST.charter.md.\"}}'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"additionalContext\":\"Reminder: a quest that changes code goes through the mainquest loop (the mainquest:core skill): SCOUT -> BRIEF -> STRAT -> RAID -> INSPECT.\"}}'"
+          }
+        ]
+      }
+    ]
+  }
+}

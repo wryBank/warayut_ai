@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Words after the command: `$ARGUMENTS`
 
-This is a code-changing quest. Read MAINQUEST first (`.claude/MAINQUEST.md` in this project if it exists, otherwise `~/.claude/MAINQUEST.md`) and run its loop, in the lane SCOUT picks, with the request below. The steps are how this kind of quest is done here. They are input to SCOUT and STRAT. They are not ready-check answers.
+This is a code-changing quest. Read MAINQUEST first (the reminder at the start of the session names its file) and run its loop, in the lane SCOUT picks, with the request below. The steps are how this kind of quest is done here. They are input to SCOUT and STRAT. They are not ready-check answers.
 
 **Request:** update one dependency to the version named, for the package and version after the command.
 

@@ -22,12 +22,12 @@ mainquest: 1
 
 | Role | Agent | Owns |
 |---|---|---|
-| raid leader | raid-leader | `package.json`, `package-lock.json`, `shared/routes.ts` |
-| strategist | strategist | — |
-| crafter (web) | crafter | `web/**` |
-| crafter (api) | crafter | `api/**`, `shared/types/**` |
-| sentinel | sentinel | `web/**/*.test.ts*`, `api/**/*.test.ts`, `e2e/**` |
-| inspector | inspector | — |
+| raid leader | mainquest:raid-leader | `package.json`, `package-lock.json`, `shared/routes.ts` |
+| strategist | mainquest:strategist | — |
+| crafter (web) | mainquest:crafter | `web/**` |
+| crafter (api) | mainquest:crafter | `api/**`, `shared/types/**` |
+| sentinel | mainquest:sentinel | `web/**/*.test.ts*`, `api/**/*.test.ts`, `e2e/**` |
+| inspector | mainquest:inspector | — |
 
 `shared/types/**` holds shared interfaces: crafter (api) writes them first and passes the signatures on. Test files belong to the sentinel; a crafter may add the tests that drive its own change.
 
@@ -53,7 +53,7 @@ mainquest: 1
 | Work branch name | `feature/<issue number>-<short-name>` |
 | Push a branch | `git push -u origin <branch>` |
 | Open a draft PR | `gh pr create --draft --repo example-org/orders-app --base main --head <branch> --title "<title>" --body-file <file>` |
-| Side quest host commands | defaults from `sidequests/pr-review.md` |
+| Side quest host commands | defaults from `mainquest:pr-review` |
 
 ## 5. Risk areas
 
@@ -76,9 +76,9 @@ mainquest: 1
 
 ## 7. Side quests
 
-| Lane | File | Switched on by | Date |
+| Lane | Skill | Switched on by | Date |
 |---|---|---|---|
-| pr-review | `sidequests/pr-review.md` | R. Example (repository owner) | 2026-01-15 |
+| pr-review | `mainquest:pr-review` | R. Example (repository owner) | 2026-01-15 |
 
 ## 8. Tightened limits
 

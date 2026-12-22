@@ -1,0 +1,10 @@
+{
+  "name": "mainquest",
+  "version": "0.1.0",
+  "description": "An operating loop for coding agents: SCOUT, BRIEF, STRAT, RAID, INSPECT, with one human ready check. Every question is asked once, then the agent runs to the end.",
+  "author": { "name": "wryBank" },
+  "homepage": "https://github.com/wryBank/warayut_ai",
+  "repository": "https://github.com/wryBank/warayut_ai",
+  "license": "MIT",
+  "keywords": ["workflow", "process", "planning", "review", "agents"]
+}
