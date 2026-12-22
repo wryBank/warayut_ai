@@ -1,6 +1,6 @@
 ---
 name: automate-manual-cases
-description: Turns manual test cases (steps a person follows and what they should see) into automated tests in the project's own test suite. Reads the cases and the project first, asks only what they leave open in one round, writes one traceable test per case at the lowest level that proves it, runs them (in a browser or on a simulator when a case is about the screen, on the target the user chooses), proves each can fail, and reports case by case — including the cases that must stay manual and the bugs the cases exposed. Trigger on /automate-manual-cases, from MAINQUEST's /mainquest-automate command, and whenever the user asks to automate manual test cases, a test script, a QA checklist or a regression sheet.
+description: Turns manual test cases (steps a person follows and what they should see) into automated tests in the project's own test suite. Reads the cases and the project first, asks only what they leave open in one round, writes one traceable test per case at the lowest level that proves it, runs them (in a browser or on a simulator when a case is about the screen, on the target the user chooses), proves each can fail, and reports case by case — including the cases that must stay manual and the bugs the cases exposed. Trigger on /mainquest:automate-manual-cases, from MAINQUEST's /mainquest:automate command, and whenever the user asks to automate manual test cases, a test script, a QA checklist or a regression sheet.
 ---
 
 # Automate manual cases

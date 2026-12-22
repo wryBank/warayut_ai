@@ -1,6 +1,6 @@
 ---
 name: enlist
-description: Onboards a project to MAINQUEST by writing its charter. Reads the whole project (read-only, through scout agents), assesses its structure, tests and risk areas, drafts .claude/MAINQUEST.charter.md with evidence for every line, asks the user only what the code cannot answer, and writes the file after they confirm. Trigger on /enlist, when a project has no MAINQUEST charter and the user wants one, when the user asks to review or refresh an existing charter, and from MAINQUEST's SCOUT stage when party or risky work starts in a project that has no charter.
+description: Onboards a project to MAINQUEST by writing its charter. Reads the whole project (read-only, through scout agents), assesses its structure, tests and risk areas, drafts .claude/MAINQUEST.charter.md with evidence for every line, asks the user only what the code cannot answer, and writes the file after they confirm. Trigger on /mainquest:enlist, when a project has no MAINQUEST charter and the user wants one, when the user asks to review or refresh an existing charter, and from MAINQUEST's SCOUT stage when party or risky work starts in a project that has no charter.
 effort: high
 ---
 
@@ -8,7 +8,7 @@ effort: high
 
 Give a project a MAINQUEST charter. The user should answer only what cannot be read from the code.
 
-The charter is `<project>/.claude/MAINQUEST.charter.md`. Its nine headings and every slot are described in `MAINQUEST.charter.template.md`, which sits next to `MAINQUEST.md`. If you cannot find that file, use the headings listed under step 3.
+The charter is `<project>/.claude/MAINQUEST.charter.md`. Its nine headings and every slot are described in the `mainquest:charter-template` skill: load it with the Skill tool. If you cannot find that file, use the headings listed under step 3.
 
 ## Rules of this skill
 
@@ -20,12 +20,12 @@ The charter is `<project>/.claude/MAINQUEST.charter.md`. Its nine headings and e
 
 ## Effort
 
-- Step 1, the reading, is done by `scout` agents: a mid-tier model at medium effort.
+- Step 1, the reading, is done by `mainquest:scout` agents: a mid-tier model at medium effort.
 - Steps 2–6 — assessing, drafting, asking, writing, checking — run at high reasoning effort. If this session is below high and you cannot raise it, continue, and tell the user before step 2 (when MAINQUEST called this skill: at SCOUT step 5).
 
 ## Step 1 — Read the whole project
 
-Read-only. Split the repository by top-level directory (or by package, in a repository of packages) and give each part to a `scout` agent, in parallel. Ask each one for: what the part is for, its entry points, how it depends on the other parts, where its tests are, the conventions it follows, anything that looks like a risk area, and its coverage. Each returns conclusions with `file:line`.
+Read-only. Split the repository by top-level directory (or by package, in a repository of packages) and give each part to a `mainquest:scout` agent, in parallel. Ask each one for: what the part is for, its entry points, how it depends on the other parts, where its tests are, the conventions it follows, anything that looks like a risk area, and its coverage. Each returns conclusions with `file:line`.
 
 Read these yourself, because every later step depends on them:
 
@@ -89,7 +89,7 @@ Do not ask what you already found. Show `[found]` lines for confirmation in one 
 
 ## Step 5 — Write
 
-Only after the user confirms. Write `<project>/.claude/MAINQUEST.charter.md` with `mainquest: <n>` matching the `mainquest-version` line in `MAINQUEST.md`. Remove the `[found]` and `[guess]` tags and write `none` in slots that do not apply. If a charter already exists, show the difference and confirm before replacing it.
+Only after the user confirms. Write `<project>/.claude/MAINQUEST.charter.md` with `mainquest: <n>` matching the `mainquest-version` line at the top of the `mainquest:core` skill. Remove the `[found]` and `[guess]` tags and write `none` in slots that do not apply. If a charter already exists, show the difference and confirm before replacing it.
 
 Do not commit it unless the user said so. Tell them the file is new and uncommitted.
 
@@ -97,7 +97,7 @@ Do not commit it unless the user said so. Tell them the file is new and uncommit
 
 Before reporting, confirm each of these:
 
-- No line loosens MAINQUEST core: no higher wipe limit, no exception to the ready check, no risk area or stop condition removed, no INSPECT step skipped, no effort below core's (the scout's model and effort excepted), a solo end action no further than `commit locally`, and no switched-on lane file that names a step MAINQUEST §1 forbids or allows more wipes than MAINQUEST §9.
+- No line loosens MAINQUEST core: no higher wipe limit, no exception to the ready check, no risk area or stop condition removed, no INSPECT step skipped, no effort below core's (the scout's model and effort excepted), a solo end action no further than `commit locally`, and no switched-on side quest whose skill names a step MAINQUEST §1 forbids or allows more wipes than MAINQUEST §9.
 - The crafters' paths do not overlap, and together they cover the code.
 - Every slot has a value or `none`.
 - Every command in Project facts is one you ran or read. None is invented.
@@ -114,4 +114,4 @@ MAINQUEST's SCOUT stage calls this skill when party or risky work starts in a pr
 - The ready check's closing question presents the charter draft, and passing the ready check is the confirmation step 5 needs.
 - Steps 5–6 run as soon as the ready check passes. The quest then continues under the new charter; ready-check questions the charter adds apply from the next quest.
 
-Solo and follow-up work in a project with no charter does not call this skill. It runs on core's defaults, and the final report recommends running `/enlist`.
+Solo and follow-up work in a project with no charter does not call this skill. It runs on core's defaults, and the final report recommends running `/mainquest:enlist`.

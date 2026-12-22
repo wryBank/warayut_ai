@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Read-only code-reading scout that runs on a mid-tier model at medium effort. Sweeps a directory, a module or a whole repository to answer a specific question and returns conclusions with file:line, not file dumps. Used by the MAINQUEST SCOUT stage and by the enlist skill to do the reading, so that the caller keeps its own context and effort for the thinking. Use for "where is X", "how is Y built here", "what does this directory contain", "which files does this quest touch". Not for reviewing, judging quality or changing anything.
+description: Read-only code-reading scout that runs on a mid-tier model at medium effort. Sweeps a directory, a module or a whole repository to answer a specific question and returns conclusions with file:line, not file dumps. Used by the MAINQUEST SCOUT stage and by the `mainquest:enlist` skill to do the reading, so that the caller keeps its own context and effort for the thinking. Use for "where is X", "how is Y built here", "what does this directory contain", "which files does this quest touch". Not for reviewing, judging quality or changing anything.
 tools: Read, Grep, Glob
 model: sonnet
 effort: medium

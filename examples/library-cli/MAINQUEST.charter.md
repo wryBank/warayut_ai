@@ -24,11 +24,11 @@ One agent wears every hat in order. There is one crafter.
 
 | Role | Agent | Owns |
 |---|---|---|
-| raid leader | raid-leader | — |
-| strategist | strategist | — |
-| crafter | crafter | `**` |
-| sentinel | sentinel | `tests/**` |
-| inspector | inspector | — |
+| raid leader | mainquest:raid-leader | — |
+| strategist | mainquest:strategist | — |
+| crafter | mainquest:crafter | `**` |
+| sentinel | mainquest:sentinel | `tests/**` |
+| inspector | mainquest:inspector | — |
 
 ## 3. Sources
 
@@ -68,7 +68,7 @@ One agent wears every hat in order. There is one crafter.
 
 ## 7. Side quests
 
-| Lane | File | Switched on by | Date |
+| Lane | Skill | Switched on by | Date |
 |---|---|---|---|
 | none | — | — | — |
 

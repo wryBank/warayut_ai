@@ -1,6 +1,6 @@
 ---
 name: interview
-description: Requirements interview that turns a fuzzy request, plan or design into a list of decisions before anything is built. Asks about one topic at a time, refuses vague answers, records each decision the moment it is made, and keeps what is still unknown separate from what was decided. Trigger on /interview, at the MAINQUEST ready check, and whenever the user shares a plan, spec, proposal or feature idea and wants it questioned, tightened or made ready to build.
+description: Requirements interview that turns a fuzzy request, plan or design into a list of decisions before anything is built. Asks about one topic at a time, refuses vague answers, records each decision the moment it is made, and keeps what is still unknown separate from what was decided. Trigger on /mainquest:interview, at the MAINQUEST ready check, and whenever the user shares a plan, spec, proposal or feature idea and wants it questioned, tightened or made ready to build.
 ---
 
 # Interview — the interview before the build
